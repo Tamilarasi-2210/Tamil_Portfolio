@@ -49,20 +49,16 @@ const skills = [
   },
 ];
 
-
 const projects = [
   {
     number: "01",
     name: "Kavithai Kollab",
     type: "Tamil Poetry Platform",
+    visual: "poetry",
+    status: "Personal Project",
     description:
       "Developed a Tamil poetry platform where users can explore and search kavithaigal based on different emotions and themes such as love, nature, mother, friendship, and life.",
-    tags: [
-      "React.js",
-      "JavaScript",
-      "CSS",
-      "Search Functionality",
-    ],
+    tags: ["React.js", "JavaScript", "CSS", "Search Functionality"],
     accent: "cyan",
     points: [
       "Poetry search based on keywords and categories",
@@ -74,6 +70,8 @@ const projects = [
     number: "02",
     name: "Gaming Platform Development",
     type: "Professional Frontend Development",
+    visual: "dashboard",
+    status: "Professional Work",
     description:
       "Worked on developing responsive gaming platform interfaces with dynamic pages, wallet functionality, and API integrations. Focused on creating user-friendly interfaces and smooth frontend interactions.",
     tags: [
@@ -96,7 +94,6 @@ const projects = [
     ],
   },
 ];
-
 const experience = [
   {
     role: "Frontend Developer",
@@ -369,19 +366,19 @@ export default function Home() {
             <h3>Building the web, one thoughtful interface at a time.</h3>
 
             <p>
-              I&apos;m Tamilarasi, a Frontend Developer with 1 year of experience
-              developing responsive and user-friendly web applications using
-              React.js, Next.js, JavaScript and Tailwind CSS. My experience
-              includes UI development, REST API integration, Redux Toolkit,
-              RTK Query and reusable component development.
+              I&apos;m Tamilarasi, a Frontend Developer with 1 year of
+              experience developing responsive and user-friendly web
+              applications using React.js, Next.js, JavaScript and Tailwind CSS.
+              My experience includes UI development, REST API integration, Redux
+              Toolkit, RTK Query and reusable component development.
             </p>
 
             <p>
-              I focus on clean layouts, responsive design and reusable components.
-              I enjoy turning requirements into practical interfaces and
-              collaborating with teams to improve product experiences. I&apos;m
-              looking for an opportunity to contribute my frontend skills
-              and continue growing as a developer.
+              I focus on clean layouts, responsive design and reusable
+              components. I enjoy turning requirements into practical interfaces
+              and collaborating with teams to improve product experiences.
+              I&apos;m looking for an opportunity to contribute my frontend
+              skills and continue growing as a developer.
             </p>
 
             <div className="about-tags">
@@ -474,78 +471,78 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section page-wrap" id="projects">
-        <SectionHeading
-          eyebrow="04 / SELECTED WORK"
-          title="Projects I've worked on."
-          text="A personal project and selected professional frontend work. Confidential product names and details are not displayed."
-        />
+   <section className="section page-wrap" id="projects">
+  <SectionHeading
+    eyebrow="04 / SELECTED WORK"
+    title="Projects I've worked on."
+    text="A personal project and selected professional frontend work. Confidential product names and details are not displayed."
+  />
 
-        <div className="projects-grid">
-          {projects.map((project) => (
-            <article
-              className={`project-card panel ${project.accent}`}
-              key={project.number}
-            >
-              <div className="project-art">
-                <div className="project-art-top">
-                  <span>PROJECT / {project.number}</span>
-                  <span className="art-arrow">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </div>
+  <div className="projects-grid">
+    {projects.map((project) => (
+      <article
+        className={`project-card panel ${project.accent}`}
+        key={project.number}
+      >
+        <div className="project-art">
+          <div className="project-art-top">
+            <span>PROJECT / {project.number}</span>
+            <span className="art-arrow">
+              <ArrowUpRight size={18} />
+            </span>
+          </div>
 
-                <div className="project-graphic">
-                  {project.visual === "poetry" ? (
-                    <div className="mock-browser">
-                      <div />
-                      <div />
-                      <div />
-                      <span>♡ KAVITHAI KOLLAB</span>
-                    </div>
-                  ) : (
-                    <div className="mock-dashboard">
-                      <div />
-                      <div />
-                      <div />
-                      <span>WEB APPLICATION</span>
-                    </div>
-                  )}
-                </div>
-
-                <span className="art-watermark">
-                  {project.visual === "poetry" ? "KK" : "WEB"}
-                </span>
+          <div className="project-graphic">
+            {project.visual === "poetry" ? (
+              <div className="mock-browser">
+                <div />
+                <div />
+                <div />
+                <span>♡ KAVITHAI KOLLAB</span>
               </div>
-
-              <div className="project-info">
-                <div className="project-meta-row">
-                  <span className="project-type">{project.type}</span>
-                  <span className="project-status">{project.status}</span>
-                </div>
-
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-
-                <ul>
-                  {project.points.map((point) => (
-                    <li key={point}>
-                      <span />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
+            ) : (
+              <div className="mock-dashboard">
+                <div />
+                <div />
+                <div />
+                <span>WEB APPLICATION</span>
               </div>
-            </article>
-          ))}
+            )}
+          </div>
+
+          <span className="art-watermark">
+            {project.visual === "poetry" ? "KK" : "WEB"}
+          </span>
         </div>
-      </section>
+
+        <div className="project-info">
+          <div className="project-meta-row">
+            <span className="project-type">{project.type}</span>
+            <span className="project-status">{project.status}</span>
+          </div>
+
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+
+          <ul>
+            {project.points.map((point) => (
+              <li key={point}>
+                <span />
+                {point}
+              </li>
+            ))}
+          </ul>
+
+          <div className="project-tags">
+            {project.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
 
       <section className="section contact-section page-wrap" id="contact">
         <div className="contact-panel">
@@ -575,11 +572,7 @@ export default function Home() {
 
               <button className="button button-outline" onClick={copyEmail}>
                 <span>
-                  {copied ? (
-                    <CheckCircle2 size={16} />
-                  ) : (
-                    <Send size={16} />
-                  )}
+                  {copied ? <CheckCircle2 size={16} /> : <Send size={16} />}
                 </span>
                 {copied ? "Copied" : "Copy email"}
               </button>
@@ -632,8 +625,7 @@ export default function Home() {
         </a>
 
         <p>
-          Designed & built with care · © {new Date().getFullYear()} Tamilarasi
-          M
+          Designed & built with care · © {new Date().getFullYear()} Tamilarasi M
         </p>
 
         <a href="#home" className="back-top">
