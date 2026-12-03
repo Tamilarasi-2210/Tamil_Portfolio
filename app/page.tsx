@@ -19,6 +19,7 @@ import {
   CheckCircle2,
   Send,
 } from "lucide-react";
+import Image from "next/image";
 
 const EMAIL = "tamilarasimurugeshanm@gmail.com";
 
@@ -219,7 +220,6 @@ export default function Home() {
               Get in touch <ArrowRight size={17} />
             </a>
           </div>
-
           <div className="hero-socials">
             <a
               href="https://github.com/Tamilarasi-2210"
@@ -252,7 +252,6 @@ export default function Home() {
               <span>developer.tsx</span>
               <span className="window-lock">●</span>
             </div>
-
             <div className="code-content">
               <div>
                 <span className="line-no">01</span>{" "}
@@ -326,7 +325,47 @@ export default function Home() {
           <ArrowDown size={15} />
         </a>
       </section>
+     
+      <section className="developer-feature page-wrap">
+  <div className="developer-feature-image">
+    <div className="feature-badge badge-react">
+      <Code2 size={16} /> React.js
+    </div>
 
+    <Image
+      src="/image.png"
+      alt="Girl developer"
+      width={1122}
+      height={1402}
+      className="hero-girl"
+    />
+
+    <div className="feature-badge badge-next">
+      <Sparkles size={16} /> Creating with code
+    </div>
+  </div>
+
+  <div className="developer-feature-copy">
+    <span className="eyebrow">A LITTLE ABOUT MY WORK</span>
+    <h2>Curious mind. Creative code.</h2>
+    <p>
+      I enjoy turning ideas into clean, responsive interfaces.
+      Every project is a chance to learn something new and build
+      a better experience for users.
+    </p>
+    <div className="feature-tags">
+      <span>React.js</span>
+      <span>Next.js</span>
+      <span>Javascript</span>
+      <span>Tailwind css</span>
+      <span> css</span>
+      <span> HTML</span>
+
+
+      <span>UI Development</span>
+    </div>
+  </div>
+</section>
       <section className="stats-strip page-wrap">
         <div>
           <strong>
@@ -471,78 +510,78 @@ export default function Home() {
         </div>
       </section>
 
-   <section className="section page-wrap" id="projects">
-  <SectionHeading
-    eyebrow="04 / SELECTED WORK"
-    title="Projects I've worked on."
-    text="A personal project and selected professional frontend work. Confidential product names and details are not displayed."
-  />
+      <section className="section page-wrap" id="projects">
+        <SectionHeading
+          eyebrow="04 / SELECTED WORK"
+          title="Projects I've worked on."
+          text="A personal project and selected professional frontend work. Confidential product names and details are not displayed."
+        />
 
-  <div className="projects-grid">
-    {projects.map((project) => (
-      <article
-        className={`project-card panel ${project.accent}`}
-        key={project.number}
-      >
-        <div className="project-art">
-          <div className="project-art-top">
-            <span>PROJECT / {project.number}</span>
-            <span className="art-arrow">
-              <ArrowUpRight size={18} />
-            </span>
-          </div>
+        <div className="projects-grid">
+          {projects.map((project) => (
+            <article
+              className={`project-card panel ${project.accent}`}
+              key={project.number}
+            >
+              <div className="project-art">
+                <div className="project-art-top">
+                  <span>PROJECT / {project.number}</span>
+                  <span className="art-arrow">
+                    <ArrowUpRight size={18} />
+                  </span>
+                </div>
 
-          <div className="project-graphic">
-            {project.visual === "poetry" ? (
-              <div className="mock-browser">
-                <div />
-                <div />
-                <div />
-                <span>♡ KAVITHAI KOLLAB</span>
+                <div className="project-graphic">
+                  {project.visual === "poetry" ? (
+                    <div className="mock-browser">
+                      <div />
+                      <div />
+                      <div />
+                      <span>♡ KAVITHAI KOLLAB</span>
+                    </div>
+                  ) : (
+                    <div className="mock-dashboard">
+                      <div />
+                      <div />
+                      <div />
+                      <span>WEB APPLICATION</span>
+                    </div>
+                  )}
+                </div>
+
+                <span className="art-watermark">
+                  {project.visual === "poetry" ? "KK" : "WEB"}
+                </span>
               </div>
-            ) : (
-              <div className="mock-dashboard">
-                <div />
-                <div />
-                <div />
-                <span>WEB APPLICATION</span>
+
+              <div className="project-info">
+                <div className="project-meta-row">
+                  <span className="project-type">{project.type}</span>
+                  <span className="project-status">{project.status}</span>
+                </div>
+
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+
+                <ul>
+                  {project.points.map((point) => (
+                    <li key={point}>
+                      <span />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="project-tags">
+                  {project.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
               </div>
-            )}
-          </div>
-
-          <span className="art-watermark">
-            {project.visual === "poetry" ? "KK" : "WEB"}
-          </span>
+            </article>
+          ))}
         </div>
-
-        <div className="project-info">
-          <div className="project-meta-row">
-            <span className="project-type">{project.type}</span>
-            <span className="project-status">{project.status}</span>
-          </div>
-
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-
-          <ul>
-            {project.points.map((point) => (
-              <li key={point}>
-                <span />
-                {point}
-              </li>
-            ))}
-          </ul>
-
-          <div className="project-tags">
-            {project.tags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </div>
-        </div>
-      </article>
-    ))}
-  </div>
-</section>
+      </section>
 
       <section className="section contact-section page-wrap" id="contact">
         <div className="contact-panel">

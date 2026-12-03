@@ -152,3 +152,453 @@ main{position:relative;isolation:isolate;overflow:hidden}
 @media(max-width:900px){.hero{grid-template-columns:1fr  .85fr}.hero h1{font-size:65px}.hero-visual{transform:scale(.88)}.skills-grid{grid-template-columns:repeat(2,1fr)}.contact-decoration{right:-5%;opacity:.55}}
 @media(max-width:700px){.page-wrap,.site-header{width:min(100% - 36px,560px)}.site-header{height:70px}.mobile-menu-button{display:block}.nav{display:none;position:absolute;top:69px;left:0;right:0;padding:18px;background:#111625;border:1px solid var(--line);border-radius:0 0 12px 12px;flex-direction:column;align-items:stretch;gap:0}.nav-open{display:flex}.nav a{padding:13px 8px}.nav .nav-cta{justify-content:center;margin-top:7px}.hero{display:flex;flex-direction:column;align-items:stretch;padding-top:65px;padding-bottom:75px;min-height:auto}.hero h1{font-size:clamp(54px,15vw,76px);letter-spacing:-4px}.hero h2{font-size:27px}.hero-description{font-size:13px}.hero-visual{height:340px;margin-top:35px;transform:none}.code-window{width:min(390px,94%)}.code-content{font-size:10px}.chip-react{left:-2px;top:28px}.chip-next{right:-1px;bottom:25px}.hero-orb{right:1px;top:34%}.scroll-cue{bottom:17px}.stats-strip{grid-template-columns:repeat(2,1fr);gap:22px;padding:23px 0}.stats-strip>div{padding-left:15px}.stats-strip>div:nth-child(3){border:0;padding-left:0}.stats-strip strong{font-size:25px}.stats-strip small{font-size:8px}.section{padding-top:70px}.section-heading{margin-bottom:25px}.about-grid{grid-template-columns:1fr}.about-main{padding:24px}.about-side{grid-template-columns:1fr 1fr}.mini-panel{padding:17px}.mini-panel h4{font-size:13px}.skills-grid{gap:10px}.skill-card{padding:17px;min-height:180px}.experience-top{flex-direction:column}.check-list{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr}.project-art{height:190px}.contact-section{padding-top:80px;padding-bottom:55px}.contact-panel{padding:34px 24px}.contact-decoration{right:-100px;opacity:.2}.contact-content h2{font-size:38px}.footer{padding:22px 0;flex-wrap:wrap}.footer p{order:3;width:100%;margin:0}.brand{font-size:9px}}
 @media(max-width:390px){.about-side{grid-template-columns:1fr}.hero-socials{flex-wrap:wrap}.social-separator{display:none}.skills-grid{grid-template-columns:1fr 1fr}.skill-list span{font-size:9px}.contact-content h2{font-size:33px}}
+/* ===== Portfolio animations ===== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatCode {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.hero-copy {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.hero-visual {
+  animation: fadeIn 1s ease-out 0.2s both;
+}
+
+.code-window {
+  animation: floatCode 5s ease-in-out 1.2s infinite;
+}
+
+.stats-strip > div {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.stats-strip > div:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stats-strip > div:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.stats-strip > div:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.section-heading {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.skill-card,
+.project-card,
+.experience-card,
+.about-main,
+.mini-panel {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.skill-card,
+.project-card,
+.panel {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.panel:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ===== Portfolio entrance animations ===== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatCode {
+  0%,
+  100% {
+    transform: rotate(2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-8px);
+  }
+}
+
+/* Hero */
+.hero-copy {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.hero-visual {
+  animation: fadeIn 1s ease-out 0.2s both;
+}
+
+.code-window {
+  animation: floatCode 5s ease-in-out 1.2s infinite;
+}
+
+/* Page sections */
+.stats-strip > div,
+.section-heading,
+.about-main,
+.mini-panel,
+.skill-card,
+.experience-card,
+.project-card,
+.contact-panel {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+/* Stagger the statistics */
+.stats-strip > div:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stats-strip > div:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.stats-strip > div:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* Card hover effects */
+.skill-card,
+.project-card,
+.panel {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ===== Portfolio animations ===== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatCode {
+  0%,
+  100% {
+    transform: rotate(2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-8px);
+  }
+}
+
+/* Hero animations */
+.hero-copy {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.hero-visual {
+  animation: fadeIn 1s ease-out 0.2s both;
+}
+
+.code-window {
+  animation: floatCode 5s ease-in-out 1.2s infinite;
+}
+
+/* Section entrance animations */
+.stats-strip > div,
+.section-heading,
+.about-main,
+.mini-panel,
+.skill-card,
+.experience-card,
+.project-card,
+.contact-panel {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+/* Stagger the statistics */
+.stats-strip > div:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stats-strip > div:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.stats-strip > div:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* Card hover effects */
+.skill-card,
+.project-card,
+.panel {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Girl image animation */
+.hero-girl {
+  display: block;
+  width: min(420px, 100%);
+  height: auto;
+  object-fit: contain;
+  margin: 32px auto;
+  animation: girlFloat 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes girlFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-girl {
+    animation: none;
+  }
+}
+.developer-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 90px);
+  margin-top: 40px;
+  margin-bottom: 70px;
+  padding: clamp(24px, 5vw, 64px);
+  border: 1px solid var(--border-paper);
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--panel), var(--panel2));
+  overflow: hidden;
+}
+
+.developer-feature-image {
+  position: relative;
+  width: min(100%, 390px);
+  justify-self: center;
+}
+
+.hero-girl {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-paper);
+  border-radius: 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: developerFloat 5s ease-in-out infinite;
+}
+
+.feature-badge {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border-paper);
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: badgeFloat 4s ease-in-out infinite;
+}
+
+.feature-badge svg {
+  color: var(--gold);
+}
+
+.badge-react {
+  top: 12%;
+  left: -30px;
+}
+
+.badge-next {
+  right: -30px;
+  bottom: 12%;
+  animation-delay: -2s;
+}
+
+.developer-feature-copy h2 {
+  margin: 14px 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.developer-feature-copy p {
+  max-width: 480px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.feature-tags span {
+  padding: 8px 12px;
+  border: 1px solid var(--border-paper);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+@keyframes developerFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (max-width: 700px) {
+  .developer-feature {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 24px;
+    padding: 24px;
+  }
+
+  .developer-feature-image {
+    width: min(100%, 320px);
+  }
+
+  .badge-react {
+    left: -8px;
+  }
+
+  .badge-next {
+    right: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-girl,
+  .feature-badge {
+    animation: none;
+  }
+}
