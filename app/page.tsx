@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -129,6 +129,43 @@ function SectionHeading({
     </div>
   );
 }
+function ClickBurst() {
+  const [bursts, setBursts] = useState<
+    { id: number; x: number; y: number }[]
+  >([]);
+  const nextId = useRef(0);
+
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      const id = nextId.current++;
+
+      setBursts((current) => [
+        ...current,
+        { id, x: event.clientX, y: event.clientY },
+      ]);
+    };
+
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => window.removeEventListener("pointerdown", handlePointerDown);
+  }, []);
+
+  return (
+    <div className="click-burst-layer" aria-hidden="true">
+      {bursts.map((burst) => (
+        <span
+          key={burst.id}
+          className="click-burst"
+          style={{ left: burst.x, top: burst.y }}
+          onAnimationEnd={() =>
+            setBursts((current) =>
+              current.filter((item) => item.id !== burst.id),
+            )
+          }
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -145,9 +182,31 @@ export default function Home() {
       window.location.href = `mailto:${EMAIL}`;
     }
   };
+  const cursorRef = useRef<HTMLDivElement>(null);
+
+useEffect(() => {
+  const moveCursor = (event: PointerEvent) => {
+    if (!cursorRef.current) return;
+
+    cursorRef.current.style.left = `${event.clientX}px`;
+    cursorRef.current.style.top = `${event.clientY}px`;
+  };
+
+  window.addEventListener("pointermove", moveCursor);
+
+  return () => {
+    window.removeEventListener("pointermove", moveCursor);
+  };
+}, []);
+
 
   return (
     <main>
+         <ClickBurst />
+      <div ref={cursorRef} className="cursor-effect" aria-hidden="true">
+  <span className="cursor-effect-dot" />
+  <span className="cursor-effect-ring" />
+</div>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
 

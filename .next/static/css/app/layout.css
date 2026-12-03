@@ -1696,3 +1696,85 @@ main {
     animation: none;
   }
 }
+.cursor-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.cursor-effect-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 14px var(--gold);
+  transform: translate(-50%, -50%);
+}
+.cursor-effect-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  opacity: 0.65;
+  transform: translate(-50%, -50%);
+  animation: cursorPulse 1.8s ease-out infinite;
+}
+@keyframes cursorPulse {
+  0% {
+    width: 18px;
+    height: 18px;
+    opacity: 0.75;
+  }
+  100% {
+    width: 48px;
+    height: 48px;
+    opacity: 0;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-effect {
+    display: none;
+  }
+}
+.click-burst-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  overflow: hidden;
+}
+.click-burst {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #b49aff;
+  border-radius: 50%;
+  background: rgba(155, 131, 255, 0.3);
+  box-shadow: 0 0 12px rgba(155, 131, 255, 0.8),
+    0 0 28px rgba(155, 131, 255, 0.5);
+  transform: translate(-50%, -50%) scale(0);
+  animation: violetClickBurst 550ms ease-out forwards;
+}
+@keyframes violetClickBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  55% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(3.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(6);
+  }
+}
